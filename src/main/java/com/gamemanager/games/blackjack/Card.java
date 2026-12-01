@@ -19,7 +19,7 @@ public class Card {
 
     public int getValue() {
         return switch (rank) {
-            case "A" -> 11;
+            case "A" -> 1;
             case "K", "Q", "J" -> 10;
             default -> Integer.parseInt(rank);
         }; // Ace can be 1 or 11, but we'll handle that in the game logic

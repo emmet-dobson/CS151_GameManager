@@ -5,6 +5,9 @@ import java.util.List;
 
 public class Hand {
 
+    private static final int BLACKJACK_VALUE = 21;
+    private static final int ACE_BONUS_VALUE = 10; // The value to subtract when counting an Ace as 1 instead of 11
+
     private final List<Card> cards;
 
     public Hand() {
@@ -16,39 +19,44 @@ public class Hand {
     }
 
     public List<Card> getCards() {
-        return cards;
+        return List.copyOf(cards);
+    }
+
+    public void clear() {
+        cards.clear();
     }
 
     public int getValue() {
-        int value = 0;
-        int aceCount = 0;
-
-        for (Card card : cards) {
-            value += card.getValue();
-            if (card.getRank().equals("A")) {
-                aceCount++;
-            }
+        int total = hardTotal();
+        if(hasAce() && total + ACE_BONUS_VALUE <= BLACKJACK_VALUE) {
+            total+= ACE_BONUS_VALUE;
         }
-
-        // Adjust for Aces
-        while (value > 21 && aceCount > 0) {
-            value -= 10; // Count Ace as 1 instead of 11
-            aceCount--;
-        }
-
-        return value;
+        return total;
     }
 
-    public int size() {
-        return cards.size();
+    public boolean isSoft() {
+        return hasAce() && hardTotal() + ACE_BONUS_VALUE <= BLACKJACK_VALUE;
     }
 
     public boolean isBust() {
-        return getValue() > 21;
+        return getValue() > BLACKJACK_VALUE;
     }
 
-    public boolean isBlackjack() {
-        return getValue() == 21 && cards.size() == 2;
+     private int hardTotal() {
+        int total = 0;
+        for (Card card : cards) {
+            total += card.getValue();
+        }
+        return total;
+    }
+
+    private boolean hasAce() {
+        for (Card card : cards) {
+            if (card.getRank().equals("A")) {
+                return true;
+            }
+        }
+        return false;
     }
 
 
