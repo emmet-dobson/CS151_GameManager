@@ -1,28 +1,24 @@
 package com.gamemanager.games.blackjack;
 
 public class Card {
-    private final String suit;
-    private final String rank;
+    private final Suit suit;
+    private final Rank rank;
 
-    public Card(String suit, String rank) {
-        this.suit = suit;
+    public Card(Suit suit, Rank rank) {
+        this.suit = suit;   
         this.rank = rank;
     }
 
-    public String getSuit() {
+    public Suit getSuit() {
         return suit;
     }
 
-    public String getRank() {
+    public Rank getRank() {
         return rank;
     }
 
     public int getValue() {
-        return switch (rank) {
-            case "A" -> 1;
-            case "K", "Q", "J" -> 10;
-            default -> Integer.parseInt(rank);
-        }; // Ace can be 1 or 11, but we'll handle that in the game logic
+        return rank.getBaseValue();
     }
 
 }
