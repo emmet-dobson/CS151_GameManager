@@ -1,24 +1,33 @@
 package com.gamemanager.games.blackjack;
 
 public class Card {
-    private final Suit suit;
+
     private final Rank rank;
+    private final Suit suit;
 
-    public Card(Suit suit, Rank rank) {
-        this.suit = suit;   
+    public Card(Rank rank, Suit suit) {
         this.rank = rank;
-    }
-
-    public Suit getSuit() {
-        return suit;
+        this.suit = suit;
     }
 
     public Rank getRank() {
         return rank;
     }
 
-    public int getValue() {
+    public Suit getSuit() {
+        return suit;
+    }
+
+    public int getBaseValue() {
         return rank.getBaseValue();
     }
 
+    public boolean isAce() {
+        return rank == Rank.ACE;
+    }
+
+    @Override
+    public String toString() {
+        return rank + " of " + suit;
+    }
 }

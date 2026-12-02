@@ -5,38 +5,33 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-public final class Deck {
+public class Deck {
 
+    private final Random random = new Random();
     private final List<Card> cards = new ArrayList<>();
-    private final Random random;
     private int nextIndex;
 
     public Deck() {
-        random = new Random();
         reset();
     }
 
+    /** Rebuilds all 52 cards and shuffles them. */
     public void reset() {
         cards.clear();
-        String[] suits = {"Hearts", "Diamonds", "Clubs", "Spades"};
-        String[] ranks = {"2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"};
-
-        for (String suit : suits) {
-            for (String rank : ranks) {
-                cards.add(new Card(suit, rank));
+        for (Suit suit : Suit.values()) {
+            for (Rank rank : Rank.values()) {
+                cards.add(new Card(rank, suit));
             }
         }
-
         Collections.shuffle(cards, random);
         nextIndex = 0;
     }
 
+    /** Returns the next card. Reshuffles if the deck runs out. */
     public Card draw() {
-        if (cards.isEmpty()) {
-            throw new IllegalStateException("No more cards in the deck");
+        if (nextIndex >= cards.size()) {
+            reset();
         }
-        return cards.remove(cards.size() - 1);
+        return cards.get(nextIndex++);
     }
-
-
 }
