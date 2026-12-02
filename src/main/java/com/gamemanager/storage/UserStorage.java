@@ -1,23 +1,100 @@
 package com.gamemanager.storage;
 
 import com.gamemanager.model.User;
+import com.gamemanager.util.Cipher;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 
-/** Reads and writes user_accounts.txt. TODO: implement load/save/createUser/authenticate. */
+// Reads and writes user_accounts.txt. 
 public class UserStorage {
 
-    private final String filePath = "data/user_accounts.txt";
+    private final Path file;
+
+    public UserStorage() {
+        this(Paths.get("data/user_accounts.txt"));
+    }
+
+    public UserStorage(Path file) {
+        this.file = file;
+    }
 
     public List<User> loadUsers() {
-        // TODO
-        return List.of();
+        List<User> users = new ArrayList<>();
+
+        if(!Files.exists(file)) {
+            return users;
+        }
+
+        try {
+            List<String> lines = Files.readAllLines(file);
+            for ( String line : lines) {
+                int split = line.indexOf(":");
+                if (split > 0) {
+                    String username = line.substring(0, split);
+                    String password = Cipher.decrypt(line.substring(split + 1));
+                    users.add(new User(username, password));
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not read file " + file, e);
+        }
+
+        return users;
     }
 
     public void saveUsers(List<User> users) {
-        // TODO
+        List<String> lines = new ArrayList<>();
+        for (User user : users) {
+            lines.add(user.getUsername() + ":" + Cipher.encrypt(user.getPassword()));
+        }
+
+        try {
+            Files.write(file, lines);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not write to " + file, e);
+        }
     }
 
-    public String getFilePath() {
-        return filePath;
+    public User createUser(String username, String password) throws InvalidAccountException {
+        if (username == null || password == null) {
+            throw new InvalidAccountException("Username and password are required.");
+        }
+        username = username.trim();
+        if (username.isEmpty() || password.isEmpty()) {
+            throw new InvalidAccountException("Username and password cannot be blank.");
+        }
+
+        List<User> users = loadUsers();
+        for (User existing : users) {
+            if (existing.getUsername().equalsIgnoreCase(username)); {
+                throw new InvalidAccountException("Username is taken.");
+            }
+        }
+
+        User newUser = new User(username, password);
+        users.add(newUser);
+        saveUsers(users);
+        return newUser;
     }
+
+    public User authenticate(String username, String password) {
+        if (username == null || password == null) {
+            return null;
+        }
+        username = username.trim();
+        for (User user : loadUsers()) {
+            if (user.getUsername().equalsIgnoreCase(username) 
+                    && user.getPassword().equals(password)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
 }
