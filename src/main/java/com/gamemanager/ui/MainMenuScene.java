@@ -1,12 +1,15 @@
 package com.gamemanager.ui;
 
 import com.gamemanager.App;
+import com.gamemanager.games.blackjack.BlackjackGame;
+import com.gamemanager.games.blackjack.BlackjackScene;
+
 import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 
 /**
  * Left: top 5 high scores. Right: 2x2 grid of game buttons (3 games + 1 empty slot).
@@ -21,7 +24,10 @@ public class MainMenuScene {
         GridPane games = new GridPane();
         games.setHgap(12);
         games.setVgap(12);
-        games.add(new Button("Blackjack"), 0, 0);
+        Button blackjack = new Button("Blackjack");
+        blackjack.setOnAction(e -> view.setCenter(
+            new BlackjackScene(app, new BlackjackGame(app.getCurrentUser().getUsername())).getView()));
+        games.add(blackjack, 0, 0); 
         games.add(new Button("Snake"), 1, 0);
         games.add(new Button("Connect Four"), 0, 1);
         games.add(new Button("(Empty)"), 1, 1);
