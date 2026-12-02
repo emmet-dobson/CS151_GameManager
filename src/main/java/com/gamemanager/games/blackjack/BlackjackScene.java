@@ -10,10 +10,15 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
+
 
 /** Blackjack table. Draws the game's state and forwards button clicks to it. */
 public class BlackjackScene {
@@ -31,6 +36,8 @@ public class BlackjackScene {
     private final Button hitButton = new Button("Hit");
     private final Button standButton = new Button("Stand");
     private final Button nextRoundButton = new Button("Next Round");
+    private final TextField betInput = new TextField();
+    private final Label betErrorLabel = new Label();
 
     public BlackjackScene(App app, BlackjackGame game) {
         this.app = app;
@@ -64,6 +71,22 @@ public class BlackjackScene {
         }
         betBox.setAlignment(Pos.CENTER);
 
+        betInput.setPromptText("Amount");
+        betInput.setPrefWidth(90);
+        Button placeCustomBet = new Button("Place Bet");
+        placeCustomBet.setOnAction(e -> {
+            try {
+                int amount = Integer.parseInt(betInput.getText().trim());
+                betErrorLabel.setText("");
+                betInput.clear();
+                game.placeBet(amount);
+            } catch (NumberFormatException ex) {
+                betErrorLabel.setText("Enter a whole number.");
+            }
+            runAutomation();
+        });
+        betBox.getChildren().addAll(betInput, placeCustomBet);
+
         hitButton.setOnAction(e -> {
             game.hit();
             runAutomation();
@@ -80,7 +103,7 @@ public class BlackjackScene {
         HBox actions = new HBox(10, hitButton, standButton, nextRoundButton);
         actions.setAlignment(Pos.CENTER);
 
-        VBox bottom = new VBox(10, betBox, actions);
+        VBox bottom = new VBox(10, betBox, betErrorLabel, actions);
         bottom.setAlignment(Pos.CENTER);
         bottom.setPadding(new Insets(12));
         view.setBottom(bottom);
@@ -122,23 +145,30 @@ public class BlackjackScene {
     }
 
     private VBox buildPanel(Player player, boolean hideHoleCard, boolean active) {
+        boolean isDealer = player instanceof Dealer;
+
         Label name = new Label(player.getName());
         name.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
 
-        HBox cards = new HBox(6);
+        FlowPane cards = new FlowPane(6, 6);
+        cards.setPrefWrapLength(3 * 66);   // three cards per row, then wrap to the next row
         List<Card> hand = player.getHand().getCards();
         for (int i = 0; i < hand.size(); i++) {
-            boolean hidden = hideHoleCard && player instanceof Dealer && i == 1;
+            boolean hidden = hideHoleCard && isDealer && i == 1;
             cards.getChildren().add(cardView(hidden ? null : hand.get(i)));
         }
 
-        String valueText = (hideHoleCard && player instanceof Dealer)
+        String valueText = (hideHoleCard && isDealer)
             ? "Value: ?"
             : "Value: " + player.getHand().getValue();
-        Label money = new Label("Balance: " + player.getBalance() + "   Bet: " + player.getBet());
         Label value = new Label(valueText);
 
-        VBox panel = new VBox(8, name, cards, value, money);
+        VBox panel = new VBox(8, name, cards, value);
+        if (!isDealer) {
+            // The dealer's money stays hidden from the player.
+            panel.getChildren().add(new Label("Balance: " + player.getBalance()
+                + "   Bet: " + player.getBet()));
+        }
         panel.setPadding(new Insets(10));
         panel.setMinWidth(180);
         panel.setStyle(active
@@ -147,19 +177,34 @@ public class BlackjackScene {
         return panel;
     }
 
-    /** A face-up card, or a face-down card when card is null. */
-    private Label cardView(Card card) {
-        Label label = new Label(card == null ? "?" : card.getRank() + "\n" + card.getSuit());
-        label.setMinSize(70, 90);
-        label.setAlignment(Pos.CENTER);
-        if (card == null) {
-            label.setStyle("-fx-background-color: #3a6ea5; -fx-text-fill: white;"
-                + " -fx-border-color: black; -fx-border-radius: 4; -fx-background-radius: 4;");
-        } else {
-            label.setStyle("-fx-background-color: white; -fx-text-fill: black;"
-                + " -fx-border-color: black; -fx-border-radius: 4; -fx-background-radius: 4;");
-        }
-        return label;
+    /** A face-up card image, or the card back when card is null. */
+    private Node cardView(Card card) {
+        String file = (card == null) ? "BACK" : card.getRank().name() + "_" + card.getSuit().name();
+        Image image = new Image(getClass().getResourceAsStream("/images/cards/" + file + ".png"));
+        ImageView view = new ImageView(image);
+        view.setFitWidth(70);
+        view.setFitHeight(100);
+        view.setPreserveRatio(false);
+        return view;    
+    }
+
+    private String rankSymbol(Rank rank) {
+        return switch (rank) {
+            case ACE -> "A";
+            case JACK -> "J";
+            case QUEEN -> "Q";
+            case KING -> "K";
+            default -> String.valueOf(rank.getBaseValue());
+        };
+    }
+
+    private String suitSymbol(Suit suit) {
+        return switch (suit) {
+            case SPADES -> "♠";
+            case HEARTS -> "♥";
+            case DIAMONDS -> "♦";
+            case CLUBS -> "♣";
+        };
     }
 
     private String turnText(Phase phase) {

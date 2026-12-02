@@ -26,7 +26,7 @@ public class MainMenuScene {
         games.setVgap(12);
         Button blackjack = new Button("Blackjack");
         blackjack.setOnAction(e -> view.setCenter(
-            new BlackjackScene(app, new BlackjackGame(app.getCurrentUser().getUsername())).getView()));
+             new BlackjackScene(app, new BlackjackGame(app.getCurrentUser().getUsername())).getView()));
         games.add(blackjack, 0, 0); 
         games.add(new Button("Snake"), 1, 0);
         games.add(new Button("Connect Four"), 0, 1);
