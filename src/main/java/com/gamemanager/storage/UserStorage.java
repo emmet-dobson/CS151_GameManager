@@ -11,11 +11,12 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-// Reads and writes user_accounts.txt. 
+// Reads and writes user_accounts.txt
 public class UserStorage {
 
     private final Path file;
 
+    // UserStorage Constructors
     public UserStorage() {
         this(Paths.get("data/user_accounts.txt"));
     }
@@ -24,6 +25,7 @@ public class UserStorage {
         this.file = file;
     }
 
+    // Loads users from file into a users List
     public List<User> loadUsers() {
         List<User> users = new ArrayList<>();
 
@@ -48,6 +50,7 @@ public class UserStorage {
         return users;
     }
 
+    // Saves the user to the user file
     public void saveUsers(List<User> users) {
         List<String> lines = new ArrayList<>();
         for (User user : users) {
@@ -61,6 +64,7 @@ public class UserStorage {
         }
     }
 
+    // Creates a new user
     public User createUser(String username, String password) throws InvalidAccountException {
         if (username == null || password == null) {
             throw new InvalidAccountException("Username and password are required.");
@@ -83,6 +87,7 @@ public class UserStorage {
         return newUser;
     }
 
+    // Authenticates the user entered username and password is valid
     public User authenticate(String username, String password) {
         if (username == null || password == null) {
             return null;
