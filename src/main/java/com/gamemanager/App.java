@@ -37,6 +37,7 @@ public class App extends Application {
     public void onLoginSuccess(User user) {
         currentUser = user;
         setToolbarVisible(true);
+        toolbar.setUsername(user.getUsername());
         showMainMenu();
     }
 
