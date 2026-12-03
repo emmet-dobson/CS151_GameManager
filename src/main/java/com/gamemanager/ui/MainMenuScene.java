@@ -9,12 +9,12 @@ import com.gamemanager.games.snake.SnakeScene;
 
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 
 /**
  * Left: top 5 high scores. Right: 2x2 grid of game buttons (3 games + 1 empty slot).
