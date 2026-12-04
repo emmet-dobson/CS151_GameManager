@@ -4,6 +4,7 @@ import com.gamemanager.App;
 import com.gamemanager.games.blackjack.BlackjackGame;
 import com.gamemanager.games.blackjack.BlackjackScene;
 import com.gamemanager.games.connectfour.ConnectFourGame;
+import com.gamemanager.games.connectfour.ConnectFourScene;
 import com.gamemanager.games.snake.SnakeGame;
 import com.gamemanager.games.snake.SnakeScene;
 
@@ -59,7 +60,7 @@ public class MainMenuScene {
 
         blackjack.setOnAction(e -> app.setCenter(new BlackjackScene(app, new BlackjackGame()).getView()));
         snake.setOnAction(e -> app.setCenter(new SnakeScene(app, new SnakeGame()).getView()));
-        //connectFour.setOnAction(e -> app.setCenter(new ConnectFourScene(app, new ConnectFourGame()).getView()));
+        connectFour.setOnAction(e -> app.setCenter(new ConnectFourScene(app, new ConnectFourGame()).getView()));
         
         return gamesPanel;
     }
