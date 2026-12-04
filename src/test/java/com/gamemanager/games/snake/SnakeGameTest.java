@@ -28,24 +28,27 @@ public class SnakeGameTest {
         assertTrue(game.isOver());
     }
 
+    
     @Test
-    public void testMovement(){
-        SnakeGame game = new SnakeGame();
+    public void testMovement() {
+    SnakeGame game = new SnakeGame();
 
-        SnakeGame.Position oldHead = game.getSnake().get(0);
-        SnakeGame.Direction direction = game.getDirection();
+    SnakeGame.Position oldHead = game.getSnake().get(0);
+    SnakeGame.Direction direction = game.getDirection();
 
-        game.move();
-        SnakeGame.Position newHead = game.getSnake().get(0);
+    game.move();
 
-        switch(direction){
-            case UP -> assertEquals(oldHead.y() - 1, newHead.x());
-            case DOWN -> assertEquals(oldHead.y() + 1, newHead.x());
-            case LEFT -> assertEquals(oldHead.x() - 1, newHead.y());
-            case RIGHT -> assertEquals(oldHead.x() + 1, newHead.y());
-        }
-        assertFalse(game.isOver());
+    SnakeGame.Position newHead = game.getSnake().get(0);
+
+    switch (direction) {
+        case UP -> assertEquals(oldHead.y() - 1, newHead.y());
+        case DOWN -> assertEquals(oldHead.y() + 1, newHead.y());
+        case LEFT -> assertEquals(oldHead.x() - 1, newHead.x());
+        case RIGHT -> assertEquals(oldHead.x() + 1, newHead.x());
     }
+
+    assertFalse(game.isOver());
+}
 
     @Test 
     public void testFoodSpawn(){
