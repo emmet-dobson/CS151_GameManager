@@ -38,7 +38,7 @@ BlackjackGame(Random random) {
         new ComputerPlayer("CPU 2", STARTING_BALANCE, new CautiousStrategy())
     );
     this.dealer = new Dealer();
-    setScore(STARTING_BALANCE);
+    setScore(0);
 }
 
     
@@ -156,6 +156,7 @@ BlackjackGame(Random random) {
             }
             p.adjustBalance(change);
         }
+        setScore(human.getBalance() - STARTING_BALANCE);
         currentPhase = Phase.ROUND_OVER;
     }
 
@@ -219,6 +220,6 @@ BlackjackGame(Random random) {
         messages.clear();
         turnIndex = 0;
         currentPhase = Phase.BETTING;
-        setScore(STARTING_BALANCE);
+        setScore(0);
     }
 }
