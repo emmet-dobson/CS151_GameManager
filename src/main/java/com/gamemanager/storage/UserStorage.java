@@ -77,7 +77,7 @@ public class UserStorage {
             throw new InvalidAccountException("Username and password cannot be blank.");
         }
         if (username.contains(":")) {
-            throw new InvalidAccountException("Username cannot contain a colon.");
+            throw new InvalidAccountException("Username cannot contain ':'.");
         }
 
         List<User> users = loadUsers();

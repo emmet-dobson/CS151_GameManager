@@ -1,6 +1,7 @@
 package com.gamemanager;
 
 import com.gamemanager.model.User;
+import com.gamemanager.storage.HighScoreStorage;
 import com.gamemanager.ui.LoginScene;
 import com.gamemanager.ui.MainMenuScene;
 import com.gamemanager.ui.Toolbar;
@@ -18,6 +19,7 @@ public class App extends Application {
 
     private final BorderPane root = new BorderPane();
     private final Toolbar toolbar = new Toolbar(this);
+    private final HighScoreStorage highScoreStorage = new HighScoreStorage();
     private User currentUser;
 
     @Override
@@ -36,6 +38,7 @@ public class App extends Application {
 
     public void onLoginSuccess(User user) {
         currentUser = user;
+        highScoreStorage.setDefaults(user.getUsername());
         setToolbarVisible(true);
         toolbar.setUsername(user.getUsername());
         showMainMenu();
@@ -52,6 +55,12 @@ public class App extends Application {
 
     public User getCurrentUser() {
         return currentUser;
+    }
+
+    public void submitScore(String gameName, int score) {
+        if (currentUser != null) {
+            highScoreStorage.submitScore(currentUser.getUsername(), gameName, score);
+        }
     }
 
     private void setToolbarVisible(boolean visible) {

@@ -1,5 +1,7 @@
 package com.gamemanager.ui;
 
+import java.util.List;
+
 import com.gamemanager.App;
 import com.gamemanager.games.blackjack.BlackjackGame;
 import com.gamemanager.games.blackjack.BlackjackScene;
@@ -7,7 +9,8 @@ import com.gamemanager.games.connectfour.ConnectFourGame;
 import com.gamemanager.games.connectfour.ConnectFourScene;
 import com.gamemanager.games.snake.SnakeGame;
 import com.gamemanager.games.snake.SnakeScene;
-import com.gamemanager.model.User;
+import com.gamemanager.model.HighScore;
+import com.gamemanager.storage.HighScoreStorage;
 
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -18,10 +21,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-/**
- * Left: top 5 high scores. Right: 2x2 grid of game buttons (3 games + 1 empty slot).
- * TODO: fill top-5 list from HighScoreStorage; wire game buttons to scenes.
- */
+// Left: top 5 high scores. 
+// Right: 2x2 grid of game buttons (3 games + 1 empty slot).
 public class MainMenuScene {
 
     private final App app;
@@ -38,8 +39,27 @@ public class MainMenuScene {
     // --------------- High Scores Side ---------------
     private VBox buildScoresPanel() {
         VBox scoresPanel = new VBox(6, new Label("Top 5 High Scores"));
+
+        buildTopFive("Blackjack", scoresPanel);
+        buildTopFive("Snake", scoresPanel);
+        buildTopFive("Connect Four", scoresPanel);
         
         return scoresPanel;
+    }
+
+    private void buildTopFive(String game, VBox scoresPanel) {
+        HighScoreStorage storage = new HighScoreStorage();
+        Label heading = new Label(game);
+        scoresPanel.getChildren().add(heading);
+
+        List<HighScore> top = storage.getTopScores(game, 5);
+        for (int i = 0; i < 5; i++) {
+            String row = (i + 1) + ". ---";
+            if (i < top.size()) {
+                row = (i + 1) + ". " + top.get(i).getUsername() + " - " + top.get(i).getScore();
+            }
+            scoresPanel.getChildren().add(new Label(row));
+        }
     }
 
 
