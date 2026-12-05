@@ -38,6 +38,7 @@ public class BlackjackScene {
     private final Button nextRoundButton = new Button("Next Round");
     private final TextField betInput = new TextField();
     private final Label betErrorLabel = new Label();
+    private final Label scoreLabel = new Label();
 
     public BlackjackScene(App app, BlackjackGame game) {
         this.app = app;
@@ -53,7 +54,8 @@ public class BlackjackScene {
     private void buildLayout() {
         turnLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
         statusLabel.setWrapText(true);
-        VBox top = new VBox(8, turnLabel, statusLabel);
+        scoreLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+VBox top = new VBox(8, turnLabel, scoreLabel, statusLabel);
         top.setPadding(new Insets(12));
         view.setTop(top);
 
@@ -116,6 +118,7 @@ public class BlackjackScene {
         boolean automated = needsAutomation();
 
         turnLabel.setText(turnText(phase));
+        scoreLabel.setText("Score: " + game.getScore());
 
         List<String> messages = game.getMessages();
         int from = Math.max(0, messages.size() - 6);
