@@ -1,4 +1,4 @@
-package com.gamemanager.games.snake;
+    package com.gamemanager.games.snake;
 
 import com.gamemanager.games.AbstractGame;
 

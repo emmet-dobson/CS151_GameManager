@@ -1,7 +1,7 @@
 package com.gamemanager.games.blackjack;
 
 public class Player {
-    private final String name;
+    private String name;
     private int balance;
     private int bet;
     private final Hand hand = new Hand();
@@ -12,6 +12,8 @@ public class Player {
     }
 
     public String getName() { return name; }
+
+    public void setName(String name) { this.name = name; }
 
     public int getBalance() { return balance; }
 

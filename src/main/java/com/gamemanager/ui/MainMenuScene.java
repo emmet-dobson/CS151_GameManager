@@ -3,6 +3,7 @@ package com.gamemanager.ui;
 import com.gamemanager.App;
 import com.gamemanager.games.blackjack.BlackjackGame;
 import com.gamemanager.games.blackjack.BlackjackScene;
+import com.gamemanager.model.User;
 
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -25,8 +26,13 @@ public class MainMenuScene {
         games.setHgap(12);
         games.setVgap(12);
         Button blackjack = new Button("Blackjack");
-        blackjack.setOnAction(e -> view.setCenter(
-             new BlackjackScene(app, new BlackjackGame(app.getCurrentUser().getUsername())).getView()));
+        blackjack.setOnAction(e -> {
+            User user = app.getCurrentUser();
+            BlackjackGame game = new BlackjackGame();
+            game.setHumanName(user.getUsername());
+            app.setCenter(new BlackjackScene(app, game).getView());
+        });
+        
         games.add(blackjack, 0, 0); 
         games.add(new Button("Snake"), 1, 0);
         games.add(new Button("Connect Four"), 0, 1);

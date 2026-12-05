@@ -22,24 +22,26 @@ public class BlackjackGame extends AbstractGame {
     private Phase currentPhase = Phase.BETTING;
     private int turnIndex = 0; // Index to track whose turn it is
 
-    public BlackjackGame(String playerName) {
-        this(playerName, new Random());
-    }
+   public BlackjackGame() {
+    this(new Random());
+}
 
-    public BlackjackGame(String playerName, Random random) {
-        super("Blackjack");
-        this.random = random;
-        this.deck = new Deck();
-        this.human = new Player(playerName, STARTING_BALANCE);
-        this.players = List.of(
-            human,
-            new ComputerPlayer("CPU 1", STARTING_BALANCE, new AggressiveStrategy(random)),
-            new ComputerPlayer("CPU 2", STARTING_BALANCE, new CautiousStrategy())
-        );
-        this.dealer = new Dealer();
-        setScore(STARTING_BALANCE);
-    }
+/** Package-private so tests can pass a Random with a fixed seed. */
+BlackjackGame(Random random) {
+    super("Blackjack");
+    this.random = random;
+    this.deck = new Deck();
+    this.human = new Player("Player", STARTING_BALANCE);
+    this.players = List.of(
+        human,
+        new ComputerPlayer("CPU 1", STARTING_BALANCE, new AggressiveStrategy(random)),
+        new ComputerPlayer("CPU 2", STARTING_BALANCE, new CautiousStrategy())
+    );
+    this.dealer = new Dealer();
+    setScore(STARTING_BALANCE);
+}
 
+    
     // -------- Human player actions --------
 
     public void placeBet(int amount) {
@@ -167,6 +169,8 @@ public class BlackjackGame extends AbstractGame {
         return currentPlayer() instanceof ComputerPlayer;
     }
 
+    
+
     // -------- Getters for UI --------
 
     public Phase getPhase() {
@@ -191,6 +195,10 @@ public class BlackjackGame extends AbstractGame {
 
     public Player getCurrentPlayer() {
         return currentPlayer();
+    }
+
+    public void setHumanName(String name) {
+        human.setName(name);
     }
 
     // -------- Game Interface --------
