@@ -73,10 +73,13 @@ public class UserStorage {
         if (username.isEmpty() || password.isEmpty()) {
             throw new InvalidAccountException("Username and password cannot be blank.");
         }
+        if (username.contains(":")) {
+            throw new InvalidAccountException("Username cannot contain ':'.");
+        }
 
         List<User> users = loadUsers();
         for (User existing : users) {
-            if (existing.getUsername().equalsIgnoreCase(username)); {
+            if (existing.getUsername().equalsIgnoreCase(username)) {
                 throw new InvalidAccountException("Username is taken.");
             }
         }

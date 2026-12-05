@@ -1,6 +1,6 @@
 package com.gamemanager.model;
 
-/** One score entry: a username and an int score, tagged with the game it came from. */
+// One score entry: a username and an int score, tagged with the game it came from. 
 public class HighScore {
 
     private final String username;
