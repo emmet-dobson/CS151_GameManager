@@ -7,6 +7,7 @@ import com.gamemanager.games.connectfour.ConnectFourGame;
 import com.gamemanager.games.connectfour.ConnectFourScene;
 import com.gamemanager.games.snake.SnakeGame;
 import com.gamemanager.games.snake.SnakeScene;
+import com.gamemanager.model.User;
 
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -57,13 +58,6 @@ public class MainMenuScene {
             app.setCenter(new BlackjackScene(app, game).getView());
         });
         
-        games.add(blackjack, 0, 0); 
-        games.add(new Button("Snake"), 1, 0);
-        games.add(new Button("Connect Four"), 0, 1);
-        games.add(new Button("(Empty)"), 1, 1);
-
-        view.setLeft(scores);
-        view.setCenter(games);
         Button snake = new Button("Snake");
         Button connectFour = new Button("Connect Four");
         Button empty = new Button("Coming soon...");
@@ -72,7 +66,6 @@ public class MainMenuScene {
         gamesPanel.add(connectFour, 0, 1);
         gamesPanel.add(empty, 1, 1);
 
-        blackjack.setOnAction(e -> app.setCenter(new BlackjackScene(app, new BlackjackGame()).getView()));
         snake.setOnAction(e -> app.setCenter(new SnakeScene(app, new SnakeGame()).getView()));
         connectFour.setOnAction(e -> app.setCenter(new ConnectFourScene(app, new ConnectFourGame()).getView()));
         
