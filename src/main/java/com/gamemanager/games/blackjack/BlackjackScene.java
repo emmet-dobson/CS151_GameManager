@@ -10,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -23,7 +24,7 @@ import javafx.util.Duration;
 /** Blackjack table. Draws the game's state and forwards button clicks to it. */
 public class BlackjackScene {
 
-    private static final int[] BET_AMOUNTS = {1, 5, 25, 50};
+    private static final int[] BET_AMOUNTS = {10, 50, 100, 500};
 
     private final App app;
     private final BlackjackGame game;
@@ -38,6 +39,7 @@ public class BlackjackScene {
     private final Button nextRoundButton = new Button("Next Round");
     private final TextField betInput = new TextField();
     private final Label betErrorLabel = new Label();
+    private final Label scoreLabel = new Label();
 
     public BlackjackScene(App app, BlackjackGame game) {
         this.app = app;
@@ -53,13 +55,21 @@ public class BlackjackScene {
     private void buildLayout() {
         turnLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
         statusLabel.setWrapText(true);
-        VBox top = new VBox(8, turnLabel, statusLabel);
+        scoreLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+        ScrollPane statusScroll = new ScrollPane(statusLabel);
+        statusScroll.setFitToWidth(true);
+        statusScroll.setPrefHeight(90);
+        statusScroll.setMinHeight(90);
+        statusScroll.setMaxHeight(90);
+        VBox top = new VBox(8, turnLabel, scoreLabel, statusScroll);
         top.setPadding(new Insets(12));
         view.setTop(top);
+        ScrollPane tableScroll = new ScrollPane(tableBox);
+        tableScroll.setFitToWidth(true);
+        view.setCenter(tableScroll);
 
         tableBox.setAlignment(Pos.CENTER);
         tableBox.setPadding(new Insets(12));
-        view.setCenter(tableBox);
 
         for (int amount : BET_AMOUNTS) {
             Button bet = new Button("Bet " + amount);
@@ -116,6 +126,7 @@ public class BlackjackScene {
         boolean automated = needsAutomation();
 
         turnLabel.setText(turnText(phase));
+        scoreLabel.setText("Score: " + game.getScore());
 
         List<String> messages = game.getMessages();
         int from = Math.max(0, messages.size() - 6);

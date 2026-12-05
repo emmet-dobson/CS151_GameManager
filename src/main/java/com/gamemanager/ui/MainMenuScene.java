@@ -71,6 +71,13 @@ public class MainMenuScene {
         gamesPanel.setVgap(12);
 
         Button blackjack = new Button("Blackjack");
+        blackjack.setOnAction(e -> {
+            User user = app.getCurrentUser();
+            BlackjackGame game = new BlackjackGame();
+            game.setHumanName(user.getUsername());
+            app.setCenter(new BlackjackScene(app, game).getView());
+        });
+        
         Button snake = new Button("Snake");
         Button connectFour = new Button("Connect Four");
         Button empty = new Button("Coming soon...");
@@ -79,7 +86,6 @@ public class MainMenuScene {
         gamesPanel.add(connectFour, 0, 1);
         gamesPanel.add(empty, 1, 1);
 
-        blackjack.setOnAction(e -> app.setCenter(new BlackjackScene(app, new BlackjackGame(app.getCurrentUser().getUsername())).getView()));
         snake.setOnAction(e -> app.setCenter(new SnakeScene(app, new SnakeGame()).getView()));
         connectFour.setOnAction(e -> app.setCenter(new ConnectFourScene(app, new ConnectFourGame()).getView()));
         
