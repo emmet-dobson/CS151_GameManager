@@ -23,6 +23,7 @@ public class SnakeScene {
 
     private final BorderPane view = new BorderPane();
     private final SnakeGame game;
+    private final App app;
 
     private final Canvas canvas = new Canvas(
         SnakeGame.GRID_SIZE * CELL_SIZE,
@@ -41,6 +42,7 @@ public class SnakeScene {
     // Constructor
     public SnakeScene(App app, SnakeGame game) {
         this.game = game;
+        this.app = app;
 
         // StackPane allows text to appear over the game board
         StackPane gameBoard = new StackPane();
@@ -155,10 +157,14 @@ public class SnakeScene {
         draw();
 
         if (game.isOver()) {
-            timeline.stop();
-            gameOverMenu.setVisible(true);
-            status.setText("Game Over!");
-        }
+    timeline.stop();
+
+    // Submit the player final score
+    app.submitScore("Snake", game.getScore());
+
+    gameOverMenu.setVisible(true);
+    status.setText("Game Over!");
+}
     }
 
     // Draw the game board and snake

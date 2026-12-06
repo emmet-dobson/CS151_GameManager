@@ -10,11 +10,11 @@ target/
 .project
 .settings/
 
+# OS
+.DS_Store
+Thumbs.db
+
 # Runtime data (created by the app; do not commit player data)
 data/
 user_accounts.txt
 high_scores.txt
-
-# OS
-.DS_Store
-Thumbs.db

@@ -1,8 +1,5 @@
 package com.gamemanager.storage;
 
-import com.gamemanager.model.User;
-import com.gamemanager.util.Cipher;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -10,6 +7,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.gamemanager.model.User;
+import com.gamemanager.util.Cipher;
 
 // Reads and writes user_accounts.txt
 public class UserStorage {
@@ -58,12 +58,15 @@ public class UserStorage {
         }
 
         try {
+            Path parent = file.getParent();
+            if (parent != null) {
+                Files.createDirectories(parent);
+            }
             Files.write(file, lines);
         } catch (IOException e) {
             throw new UncheckedIOException("Could not write to " + file, e);
         }
     }
-
     // Creates a new user
     public User createUser(String username, String password) throws InvalidAccountException {
         if (username == null || password == null) {
@@ -73,10 +76,13 @@ public class UserStorage {
         if (username.isEmpty() || password.isEmpty()) {
             throw new InvalidAccountException("Username and password cannot be blank.");
         }
+        if (username.contains(":")) {
+            throw new InvalidAccountException("Username cannot contain ':'.");
+        }
 
         List<User> users = loadUsers();
         for (User existing : users) {
-            if (existing.getUsername().equalsIgnoreCase(username)); {
+            if (existing.getUsername().equalsIgnoreCase(username)) {
                 throw new InvalidAccountException("Username is taken.");
             }
         }

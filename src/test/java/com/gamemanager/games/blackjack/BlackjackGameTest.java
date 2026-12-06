@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class BlackjackGameTest {
 
     private BlackjackGame newGame() {
-        return new BlackjackGame("Tester", new Random(42));   // fixed seed = repeatable cards
+        return new BlackjackGame();   // fixed seed = repeatable cards
     }
 
     /** Human always stands; computers and dealer play themselves until the round ends. */

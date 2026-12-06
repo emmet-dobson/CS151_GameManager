@@ -3,6 +3,7 @@ package com.gamemanager.games.blackjack;
 import java.util.List;
 
 import com.gamemanager.App;
+import com.gamemanager.storage.HighScoreStorage;
 
 import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
@@ -10,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -23,7 +25,7 @@ import javafx.util.Duration;
 /** Blackjack table. Draws the game's state and forwards button clicks to it. */
 public class BlackjackScene {
 
-    private static final int[] BET_AMOUNTS = {1, 5, 25, 50};
+    private static final int[] BET_AMOUNTS = {10, 50, 100, 500};
 
     private final App app;
     private final BlackjackGame game;
@@ -38,6 +40,8 @@ public class BlackjackScene {
     private final Button nextRoundButton = new Button("Next Round");
     private final TextField betInput = new TextField();
     private final Label betErrorLabel = new Label();
+    private final Label scoreLabel = new Label();
+    private final HighScoreStorage highScores = new HighScoreStorage();
 
     public BlackjackScene(App app, BlackjackGame game) {
         this.app = app;
@@ -53,13 +57,21 @@ public class BlackjackScene {
     private void buildLayout() {
         turnLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
         statusLabel.setWrapText(true);
-        VBox top = new VBox(8, turnLabel, statusLabel);
+        scoreLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+        ScrollPane statusScroll = new ScrollPane(statusLabel);
+        statusScroll.setFitToWidth(true);
+        statusScroll.setPrefHeight(90);
+        statusScroll.setMinHeight(90);
+        statusScroll.setMaxHeight(90);
+        VBox top = new VBox(8, turnLabel, scoreLabel, statusScroll);
         top.setPadding(new Insets(12));
         view.setTop(top);
+        ScrollPane tableScroll = new ScrollPane(tableBox);
+        tableScroll.setFitToWidth(true);
+        view.setCenter(tableScroll);
 
         tableBox.setAlignment(Pos.CENTER);
         tableBox.setPadding(new Insets(12));
-        view.setCenter(tableBox);
 
         for (int amount : BET_AMOUNTS) {
             Button bet = new Button("Bet " + amount);
@@ -116,6 +128,7 @@ public class BlackjackScene {
         boolean automated = needsAutomation();
 
         turnLabel.setText(turnText(phase));
+        scoreLabel.setText("Score: " + game.getScore());
 
         List<String> messages = game.getMessages();
         int from = Math.max(0, messages.size() - 6);
@@ -181,31 +194,13 @@ public class BlackjackScene {
     private Node cardView(Card card) {
         String file = (card == null) ? "BACK" : card.getRank().name() + "_" + card.getSuit().name();
         Image image = new Image(getClass().getResourceAsStream("/images/cards/" + file + ".png"));
-        ImageView view = new ImageView(image);
-        view.setFitWidth(70);
-        view.setFitHeight(100);
-        view.setPreserveRatio(false);
-        return view;    
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(70);
+        imageView.setFitHeight(100);
+        imageView.setPreserveRatio(false);
+        return imageView;    
     }
 
-    private String rankSymbol(Rank rank) {
-        return switch (rank) {
-            case ACE -> "A";
-            case JACK -> "J";
-            case QUEEN -> "Q";
-            case KING -> "K";
-            default -> String.valueOf(rank.getBaseValue());
-        };
-    }
-
-    private String suitSymbol(Suit suit) {
-        return switch (suit) {
-            case SPADES -> "♠";
-            case HEARTS -> "♥";
-            case DIAMONDS -> "♦";
-            case CLUBS -> "♣";
-        };
-    }
 
     private String turnText(Phase phase) {
         if (game.isOver()) {
@@ -239,7 +234,12 @@ public class BlackjackScene {
     /** Plays one computer step every 0.8 seconds, refreshing the table after each one. */
     private void runAutomation() {
         refresh();
-        if (!needsAutomation()) return;
+        if (!needsAutomation()) {
+            if (game.getPhase() == Phase.ROUND_OVER) {
+                highScores.submitScore(game.getPlayers().get(0).getName(), game.getName(), game.getScore());
+            }
+            return;
+        }
         PauseTransition pause = new PauseTransition(Duration.seconds(0.8));
         pause.setOnFinished(e -> {
             game.playNextStep();

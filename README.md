@@ -35,15 +35,19 @@ mvn clean javafx:run
 1. Create an account or log in.
 2. Choose a game from the main menu, or use the toolbar's "Main Menu" button at any time.
 
-Video walkthrough: _TODO: add link (must be viewable by anyone with the link)_
+Auto-Generated Documentation:
+https://deepwiki.com/emmet-dobson/CS151_GameManager
+
+Video walkthrough: add link (must be viewable by anyone with the link)
+Emmet: https://www.youtube.com/watch?v=NiougGa6PrU
+Bhargav: https://www.youtube.com/watch?v=zukiqjdijk4
 
 ## Contributions
 
-_TODO: fill in each member's area of ownership and commit focus._
 
 | Member | Area |
 |--------|------|
-| _name_ | Game Manager (login, storage, toolbar) |
-| _name_ | Blackjack |
-| _name_ | Snake |
-| _name_ | Connect Four |
+| Eric | Game Manager (login, storage, toolbar) |
+| Emmet | Blackjack |
+| Bhargav | Connect Four |
+| Anson | Snake |
