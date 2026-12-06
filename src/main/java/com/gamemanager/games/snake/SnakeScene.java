@@ -16,7 +16,6 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 import javafx.scene.effect.GaussianBlur;
-import javafx.scene.paint.Color;
 
 public class SnakeScene {
 
@@ -68,8 +67,14 @@ public class SnakeScene {
         view.setFocusTraversable(true);
         canvas.setOnMouseClicked(event -> view.requestFocus());
 
-        view.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event ->{
-            switch (event.getCode()) {
+        view.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
+
+        if (paused && event.getCode() != javafx.scene.input.KeyCode.ESCAPE) {
+        event.consume();
+        return;
+    }
+
+         switch (event.getCode()) {
                 case UP -> {
                     game.changeDirection(SnakeGame.Direction.UP);
                     event.consume();
@@ -112,6 +117,10 @@ public class SnakeScene {
 
         replayButton.setOnAction(event -> {
             game.reset();
+
+            paused = false;
+            pauseLabel.setVisible(false);
+            canvas.setEffect(null);
 
             scoreLabel.setText("Score: 0");
             status.setText("Use arrow keys to move");
