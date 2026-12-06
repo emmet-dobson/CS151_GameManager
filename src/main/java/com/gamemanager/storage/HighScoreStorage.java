@@ -21,6 +21,10 @@ public class HighScoreStorage {
         this.file = Paths.get("data/high_scores.txt");
     }
 
+    public HighScoreStorage(Path file) {
+        this.file = file;
+    }
+
     // ---------- Reading/Writing to the file ----------
 
     public List<HighScore> loadScores() {
@@ -48,6 +52,10 @@ public class HighScoreStorage {
             lines.add(toLine(score));
         }
         try {
+            Path folder = file.getParent();
+            if (folder != null) {
+                Files.createDirectories(folder);
+            }
             Files.write(file, lines);
         } catch (IOException e) {
             throw new UncheckedIOException("Could not write " + file, e);
