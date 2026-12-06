@@ -16,7 +16,6 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 import javafx.scene.effect.GaussianBlur;
-import javafx.scene.paint.Color;
 
 public class SnakeScene {
 
@@ -24,6 +23,7 @@ public class SnakeScene {
 
     private final BorderPane view = new BorderPane();
     private final SnakeGame game;
+    private final App app;
 
     private final Canvas canvas = new Canvas(
         SnakeGame.GRID_SIZE * CELL_SIZE,
@@ -42,6 +42,7 @@ public class SnakeScene {
     // Constructor
     public SnakeScene(App app, SnakeGame game) {
         this.game = game;
+        this.app = app;
 
         // StackPane allows text to appear over the game board
         StackPane gameBoard = new StackPane();
@@ -68,8 +69,14 @@ public class SnakeScene {
         view.setFocusTraversable(true);
         canvas.setOnMouseClicked(event -> view.requestFocus());
 
-        view.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event ->{
-            switch (event.getCode()) {
+        view.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
+
+        if (paused && event.getCode() != javafx.scene.input.KeyCode.ESCAPE) {
+        event.consume();
+        return;
+    }
+
+         switch (event.getCode()) {
                 case UP -> {
                     game.changeDirection(SnakeGame.Direction.UP);
                     event.consume();
@@ -113,6 +120,10 @@ public class SnakeScene {
         replayButton.setOnAction(event -> {
             game.reset();
 
+            paused = false;
+            pauseLabel.setVisible(false);
+            canvas.setEffect(null);
+
             scoreLabel.setText("Score: 0");
             status.setText("Use arrow keys to move");
 
@@ -146,10 +157,14 @@ public class SnakeScene {
         draw();
 
         if (game.isOver()) {
-            timeline.stop();
-            gameOverMenu.setVisible(true);
-            status.setText("Game Over!");
-        }
+    timeline.stop();
+
+    // Submit the player final score
+    app.submitScore("Snake", game.getScore());
+
+    gameOverMenu.setVisible(true);
+    status.setText("Game Over!");
+}
     }
 
     // Draw the game board and snake
