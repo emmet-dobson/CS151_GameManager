@@ -38,8 +38,9 @@ mvn clean javafx:run
 Auto-Generated Documentation:
 https://deepwiki.com/emmet-dobson/CS151_GameManager
 
-Video walkthrough: add link (must be viewable by anyone with the link)_
-Blackjack: https://www.youtube.com/watch?v=NiougGa6PrU
+Video walkthrough: add link (must be viewable by anyone with the link)
+Emmet: https://www.youtube.com/watch?v=NiougGa6PrU
+Bhargav: https://www.youtube.com/watch?v=zukiqjdijk4
 
 ## Contributions
 
