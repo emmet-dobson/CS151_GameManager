@@ -44,5 +44,5 @@ Video walkthrough: _TODO: add link (must be viewable by anyone with the link)_
 |--------|------|
 | Eric | Game Manager (login, storage, toolbar) |
 | Emmet | Blackjack |
-| Bhargav | Snake |
-| Anson | Connect Four |
+| Bhargav | Connect Four |
+| Anson | Snake |
