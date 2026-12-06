@@ -192,31 +192,13 @@ public class BlackjackScene {
     private Node cardView(Card card) {
         String file = (card == null) ? "BACK" : card.getRank().name() + "_" + card.getSuit().name();
         Image image = new Image(getClass().getResourceAsStream("/images/cards/" + file + ".png"));
-        ImageView view = new ImageView(image);
-        view.setFitWidth(70);
-        view.setFitHeight(100);
-        view.setPreserveRatio(false);
-        return view;    
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(70);
+        imageView.setFitHeight(100);
+        imageView.setPreserveRatio(false);
+        return imageView;    
     }
 
-    private String rankSymbol(Rank rank) {
-        return switch (rank) {
-            case ACE -> "A";
-            case JACK -> "J";
-            case QUEEN -> "Q";
-            case KING -> "K";
-            default -> String.valueOf(rank.getBaseValue());
-        };
-    }
-
-    private String suitSymbol(Suit suit) {
-        return switch (suit) {
-            case SPADES -> "♠";
-            case HEARTS -> "♥";
-            case DIAMONDS -> "♦";
-            case CLUBS -> "♣";
-        };
-    }
 
     private String turnText(Phase phase) {
         if (game.isOver()) {
