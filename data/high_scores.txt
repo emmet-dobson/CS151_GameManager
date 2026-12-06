@@ -1,6 +1,3 @@
 eric:Connect Four:450
 eric:Blackjack:1000: default
 eric:Snake:1000: default
-1:Blackjack:500
-1:Snake:1000: default
-1:Connect Four:1000: default

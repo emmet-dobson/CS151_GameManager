@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 // Login screen
@@ -28,20 +29,28 @@ public class LoginScene {
         this.app = app;
         
         Label title = new Label("Game Manager");
-        title.setStyle(null);
+        title.setStyle("-fx-font-size: 28px; -fx-font-weight: bold;");
         usernameField.setPromptText("Username");
-        passwordField.setPromptText("Password");
         usernameField.setMaxWidth(300);
+        usernameField.setStyle("-fx-font-size: 15px;");
+        passwordField.setPromptText("Password");
         passwordField.setMaxWidth(300);
-        messageLabel.setStyle(null);
+        passwordField.setStyle("-fx-font-size: 15px;");
+        messageLabel.setStyle("-fx-font-size: 15px; -fx-text-fill: red;");
 
+        
         Button loginButton = new Button("Log In");
+        loginButton.setStyle("-fx-font-size: 15px;");
         Button createAccountButton = new Button("Create Account");
+        createAccountButton.setStyle("-fx-font-size: 15px;");
         loginButton.setOnAction(e -> login());
         createAccountButton.setOnAction(e -> createAccount());
 
+        HBox buttons = new HBox(12, loginButton, createAccountButton);
+        buttons.setAlignment(Pos.CENTER);
+
         view.setAlignment(Pos.CENTER);
-        view.getChildren().addAll(title, usernameField, passwordField, loginButton, createAccountButton, messageLabel);
+        view.getChildren().addAll(title, usernameField, passwordField, buttons, messageLabel);
 
         usernameField.setOnAction(e -> login());
         passwordField.setOnAction(e -> login());

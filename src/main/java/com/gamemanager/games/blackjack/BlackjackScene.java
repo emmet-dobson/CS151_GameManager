@@ -3,6 +3,7 @@ package com.gamemanager.games.blackjack;
 import java.util.List;
 
 import com.gamemanager.App;
+import com.gamemanager.storage.HighScoreStorage;
 
 import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
@@ -40,6 +41,7 @@ public class BlackjackScene {
     private final TextField betInput = new TextField();
     private final Label betErrorLabel = new Label();
     private final Label scoreLabel = new Label();
+    private final HighScoreStorage highScores = new HighScoreStorage();
 
     public BlackjackScene(App app, BlackjackGame game) {
         this.app = app;
@@ -232,7 +234,12 @@ public class BlackjackScene {
     /** Plays one computer step every 0.8 seconds, refreshing the table after each one. */
     private void runAutomation() {
         refresh();
-        if (!needsAutomation()) return;
+        if (!needsAutomation()) {
+            if (game.getPhase() == Phase.ROUND_OVER) {
+                highScores.submitScore(game.getPlayers().get(0).getName(), game.getName(), game.getScore());
+            }
+            return;
+        }
         PauseTransition pause = new PauseTransition(Duration.seconds(0.8));
         pause.setOnFinished(e -> {
             game.playNextStep();
