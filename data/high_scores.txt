@@ -1,3 +1,0 @@
-eric:Connect Four:450
-eric:Blackjack:1000: default
-eric:Snake:1000: default
